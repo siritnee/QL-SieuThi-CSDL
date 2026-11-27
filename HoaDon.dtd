@@ -1,0 +1,27 @@
+<!--
+  HoaDon.dtd - Dinh nghia kieu tai lieu cho danh sach hoa don (muc 13.3.2).
+  Han che cua DTD: moi gia tri la van ban (#PCDATA), KHONG kiem tra duoc
+  SoLuong phai la so nguyen duong, nen tai lieu co SoLuong = 0 van hop le theo DTD.
+-->
+<!ELEMENT DanhSachHoaDon (HoaDon+)>
+
+<!ELEMENT HoaDon (NgayLap, NhanVien, KhachHang, PhuongThucTT, ChiTiet, TongTien)>
+<!-- ID: ma hoa don phai duy nhat trong toan tai lieu -->
+<!ATTLIST HoaDon MaHD ID #REQUIRED>
+
+<!ELEMENT NgayLap      (#PCDATA)>
+<!ELEMENT NhanVien     (#PCDATA)>
+<!ELEMENT KhachHang    (#PCDATA)>
+<!ELEMENT PhuongThucTT (#PCDATA)>
+<!ELEMENT TongTien     (#PCDATA)>
+
+<!ELEMENT ChiTiet (SanPham+)>
+
+<!ELEMENT SanPham (TenSP, SoLuong, DonGiaBan, ThanhTien)>
+<!-- CDATA (khong dung ID) vi mot san pham xuat hien trong nhieu hoa don -->
+<!ATTLIST SanPham MaSP CDATA #REQUIRED>
+
+<!ELEMENT TenSP     (#PCDATA)>
+<!ELEMENT SoLuong   (#PCDATA)>
+<!ELEMENT DonGiaBan (#PCDATA)>
+<!ELEMENT ThanhTien (#PCDATA)>

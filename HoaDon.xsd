@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HoaDon.xsd - XML Schema cho danh sach hoa don (muc 13.3.3).
+  So voi HoaDon.dtd, XSD kiem tra them:
+    - kieu du lieu: dateTime, positiveInteger, decimal
+    - mien gia tri: PhuongThucTT chi nhan 3 gia tri, don gia > 0, ma theo mau
+    - rang buoc khoa: MaHD duy nhat (xs:key), MaSP khong lap trong mot hoa don (xs:unique)
+  XSD KHONG kiem tra duoc cong thuc ThanhTien = SoLuong x DonGiaBan
+  hay TongTien = tong ThanhTien; viec nay do KiemTra_XML.py dam nhan.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- ===== Kieu don gian dung chung ===== -->
+  <xs:simpleType name="MaHoaDonType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="HD[0-9A-Z]{1,8}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MaSanPhamType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="SP[0-9A-Z]{1,8}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TienType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PhuongThucTTType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Tiền mặt"/>
+      <xs:enumeration value="Chuyển khoản"/>
+      <xs:enumeration value="QR"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ChuoiKhacRongType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===== Kieu phuc hop ===== -->
+  <xs:complexType name="SanPhamType">
+    <xs:sequence>
+      <xs:element name="TenSP"     type="ChuoiKhacRongType"/>
+      <xs:element name="SoLuong"   type="xs:positiveInteger"/>
+      <xs:element name="DonGiaBan" type="TienType"/>
+      <xs:element name="ThanhTien" type="TienType"/>
+    </xs:sequence>
+    <xs:attribute name="MaSP" type="MaSanPhamType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="ChiTietType">
+    <xs:sequence>
+      <xs:element name="SanPham" type="SanPhamType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="HoaDonType">
+    <xs:sequence>
+      <xs:element name="NgayLap"      type="xs:dateTime"/>
+      <xs:element name="NhanVien"     type="ChuoiKhacRongType"/>
+      <xs:element name="KhachHang"    type="ChuoiKhacRongType"/>
+      <xs:element name="PhuongThucTT" type="PhuongThucTTType"/>
+      <xs:element name="ChiTiet"      type="ChiTietType">
+        <!-- Mot san pham chi xuat hien mot lan trong mot hoa don,
+             tuong ung khoa chinh (MaHD, MaSP) cua bang ChiTietHoaDon -->
+        <xs:unique name="UQ_SanPham_TrongHoaDon">
+          <xs:selector xpath="SanPham"/>
+          <xs:field xpath="@MaSP"/>
+        </xs:unique>
+      </xs:element>
+      <xs:element name="TongTien"     type="TienType"/>
+    </xs:sequence>
+    <xs:attribute name="MaHD" type="MaHoaDonType" use="required"/>
+  </xs:complexType>
+
+  <!-- ===== Phan tu goc ===== -->
+  <xs:element name="DanhSachHoaDon">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="HoaDon" type="HoaDonType" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- Ma hoa don duy nhat, tuong ung khoa chinh cua bang HoaDon -->
+    <xs:key name="PK_HoaDon">
+      <xs:selector xpath="HoaDon"/>
+      <xs:field xpath="@MaHD"/>
+    </xs:key>
+  </xs:element>
+
+</xs:schema>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tai lieu XML hoa don xuat tu CSDL QLSieuThi (muc B cua Demo_XML.sql).
+  Tai lieu nay HOP LE theo ca HoaDon.dtd va HoaDon.xsd.
+-->
+<DanhSachHoaDon>
+  <HoaDon MaHD="HD01">
+    <NgayLap>2026-11-05T09:15:00</NgayLap>
+    <NhanVien>Nguyễn Văn An</NhanVien>
+    <KhachHang>Nguyễn Minh Anh</KhachHang>
+    <PhuongThucTT>Tiền mặt</PhuongThucTT>
+    <ChiTiet>
+      <SanPham MaSP="SP01">
+        <TenSP>Gạo ST25 5kg</TenSP>
+        <SoLuong>2</SoLuong>
+        <DonGiaBan>150000.00</DonGiaBan>
+        <ThanhTien>300000.00</ThanhTien>
+      </SanPham>
+      <SanPham MaSP="SP02">
+        <TenSP>Mì gói Hảo Hảo</TenSP>
+        <SoLuong>10</SoLuong>
+        <DonGiaBan>4500.00</DonGiaBan>
+        <ThanhTien>45000.00</ThanhTien>
+      </SanPham>
+      <SanPham MaSP="SP03">
+        <TenSP>Sữa tươi 1L</TenSP>
+        <SoLuong>3</SoLuong>
+        <DonGiaBan>35000.00</DonGiaBan>
+        <ThanhTien>105000.00</ThanhTien>
+      </SanPham>
+    </ChiTiet>
+    <TongTien>450000.00</TongTien>
+  </HoaDon>
+  <HoaDon MaHD="HD02">
+    <NgayLap>2026-11-06T10:20:00</NgayLap>
+    <NhanVien>Nguyễn Văn An</NhanVien>
+    <KhachHang>Trần Quốc Bảo</KhachHang>
+    <PhuongThucTT>Chuyển khoản</PhuongThucTT>
+    <ChiTiet>
+      <SanPham MaSP="SP04">
+        <TenSP>Nước suối 500ml</TenSP>
+        <SoLuong>12</SoLuong>
+        <DonGiaBan>6000.00</DonGiaBan>
+        <ThanhTien>72000.00</ThanhTien>
+      </SanPham>
+      <SanPham MaSP="SP05">
+        <TenSP>Nước giặt 3L</TenSP>
+        <SoLuong>1</SoLuong>
+        <DonGiaBan>125000.00</DonGiaBan>
+        <ThanhTien>125000.00</ThanhTien>
+      </SanPham>
+      <SanPham MaSP="SP07">
+        <TenSP>Giấy vệ sinh 10 cuộn</TenSP>
+        <SoLuong>2</SoLuong>
+        <DonGiaBan>68000.00</DonGiaBan>
+        <ThanhTien>136000.00</ThanhTien>
+      </SanPham>
+    </ChiTiet>
+    <TongTien>333000.00</TongTien>
+  </HoaDon>
+  <HoaDon MaHD="HD03">
+    <NgayLap>2026-11-07T18:30:00</NgayLap>
+    <NhanVien>Trần Thị Bình</NhanVien>
+    <KhachHang>Khách lẻ</KhachHang>
+    <PhuongThucTT>QR</PhuongThucTT>
+    <ChiTiet>
+      <SanPham MaSP="SP02">
+        <TenSP>Mì gói Hảo Hảo</TenSP>
+        <SoLuong>5</SoLuong>
+        <DonGiaBan>4500.00</DonGiaBan>
+        <ThanhTien>22500.00</ThanhTien>
+      </SanPham>
+      <SanPham MaSP="SP03">
+        <TenSP>Sữa tươi 1L</TenSP>
+        <SoLuong>2</SoLuong>
+        <DonGiaBan>35000.00</DonGiaBan>
+        <ThanhTien>70000.00</ThanhTien>
+      </SanPham>
+      <SanPham MaSP="SP06">
+        <TenSP>Nước rửa chén 750ml</TenSP>
+        <SoLuong>1</SoLuong>
+        <DonGiaBan>32000.00</DonGiaBan>
+        <ThanhTien>32000.00</ThanhTien>
+      </SanPham>
+      <SanPham MaSP="SP08">
+        <TenSP>Ly thủy tinh</TenSP>
+        <SoLuong>4</SoLuong>
+        <DonGiaBan>25000.00</DonGiaBan>
+        <ThanhTien>100000.00</ThanhTien>
+      </SanPham>
+    </ChiTiet>
+    <TongTien>224500.00</TongTien>
+  </HoaDon>
+</DanhSachHoaDon>
