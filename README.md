@@ -30,6 +30,10 @@ py KiemTra_XML.py
 
 Chương trình kiểm tra hai hóa đơn mẫu theo cú pháp XML, DTD, XSD và quy tắc tính tiền. Trong [mẫu sai số lượng](./Mau_HoaDon_SaiSoLuong.xml), số lượng sản phẩm bằng `0`. DTD chấp nhận cấu trúc của tài liệu, còn XSD phát hiện số lượng phải là số nguyên dương.
 
+## Slide trình chiếu
+
+https://canva.link/iqjjkjf6gek3yhb
+
 ## Thành viên và phân công
 
 | Thành viên | Công việc phụ trách |
